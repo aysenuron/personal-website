@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SiteColumn from "../components/site/SiteColumn";
+import SiteColumn, { SiteColumnEnd } from "../components/site/SiteColumn";
 
 export const metadata = {
   title: "About – Ayşenur Onaran",
@@ -80,6 +80,7 @@ export default function About() {
           </a>
         </section>
       </main>
+      <SiteColumnEnd />
     </div>
   );
 }

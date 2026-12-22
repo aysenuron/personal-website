@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SiteColumn from "../components/site/SiteColumn";
+import SiteColumn, { SiteColumnEnd } from "../components/site/SiteColumn";
 import { entries } from "../data/index";
 
 export const metadata = {
@@ -115,6 +115,7 @@ export default function Research() {
           </div>
         </div>
       </main>
+      <SiteColumnEnd />
     </div>
   );
 }

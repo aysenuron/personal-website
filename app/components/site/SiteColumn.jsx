@@ -21,9 +21,9 @@ export function Signature() {
 }
 
 // Footer line under the left column: full name and the privacy policy.
-export function SiteFooter() {
+export function SiteFooter({ className = "" }) {
   return (
-    <p className="m-0 pt-4 text-small text-muted">
+    <p className={`m-0 pt-4 text-small text-muted ${className}`}>
       © {new Date().getFullYear()} Ayşenur Onaran ·{" "}
       <a href="/privacy_policy.pdf" target="_blank" rel="noreferrer">
         Privacy policy
@@ -32,10 +32,32 @@ export function SiteFooter() {
   );
 }
 
+const block = "border-t border-dashed border-ink py-4";
+
+// The clock and the footer line. On large screens they close the left column;
+// on phones they move to the end of the page (SiteColumnEnd, placed after <main>).
+function ColumnEnd() {
+  return (
+    <>
+      <div className={`${block} border-b`}>
+        <ClockWeather />
+      </div>
+      <SiteFooter />
+    </>
+  );
+}
+
+export function SiteColumnEnd() {
+  return (
+    <div className="lg:hidden flex flex-col text-body">
+      <ColumnEnd />
+    </div>
+  );
+}
+
 // The left column on the home, archive, about, research and toys pages.
 // One text size throughout (14px); dashed lines with equal space above and below.
 export default function SiteColumn({ active }) {
-  const block = "border-t border-dashed border-ink py-4";
   return (
     <aside className="flex flex-col w-full lg:w-[300px] lg:shrink-0 text-body">
       <Signature />
@@ -78,11 +100,9 @@ export default function SiteColumn({ active }) {
         </a>
       </div>
 
-      <div className={`${block} border-b`}>
-        <ClockWeather />
+      <div className="hidden lg:flex flex-col">
+        <ColumnEnd />
       </div>
-
-      <SiteFooter />
     </aside>
   );
 }

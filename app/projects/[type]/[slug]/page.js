@@ -9,6 +9,7 @@ import master from "@/app/projects_master";
 import service from "@/app/projects_service";
 
 import { Signature, SiteFooter } from "@/app/components/site/SiteColumn";
+import BackToTop from "@/app/components/site/BackToTop";
 import TerveteCase from "@/app/components/site/TerveteCase";
 import ProjectBody, { sectionsOf } from "@/app/components/site/ProjectBody";
 import ChapterNav from "@/app/components/site/ChapterNav";
@@ -79,7 +80,7 @@ export default async function ProjectPage({ params }) {
   const block = "border-t border-dashed border-ink py-4";
 
   return (
-    <div className="site flex flex-col lg:flex-row lg:items-stretch gap-14 lg:gap-12 px-6 sm:px-10 pt-10 pb-24 lg:pb-0 min-h-screen lg:h-screen lg:overflow-hidden">
+    <div className="site flex flex-col lg:flex-row lg:items-stretch gap-14 lg:gap-12 px-6 sm:px-10 pt-10 pb-10 lg:pb-0 min-h-screen lg:h-screen lg:overflow-hidden">
       {/* Left: signature and the project's details */}
       <CollapsibleAside>
         <Signature />
@@ -106,13 +107,13 @@ export default async function ProjectPage({ params }) {
             </Link>
           )}
         </div>
-        <SiteFooter />
+        <SiteFooter className="hidden lg:block" />
       </CollapsibleAside>
 
       {/* Middle: the project itself. On large screens only this column scrolls. */}
       <main
         data-scroll-panel
-        className="flex-1 min-w-0 border border-dashed border-ink lg:border-b-0 lg:overflow-y-auto scroll-smooth"
+        className="flex-1 min-w-0 -mx-6 sm:-mx-10 lg:mx-0 border-y lg:border border-dashed border-ink lg:border-b-0 lg:overflow-y-auto scroll-smooth"
         style={{ background: theme.bg, color: theme.ink }}
       >
         <div className="lg:sticky lg:top-0 z-10 flex flex-wrap justify-between items-center gap-4 px-6 py-[26px] border-b border-dashed border-ink bg-white text-ink text-small">
@@ -133,6 +134,10 @@ export default async function ProjectPage({ params }) {
           {isTervete ? <TerveteCase /> : <ProjectBody project={project} links={links} />}
         </div>
       </main>
+
+      {/* Phones: the footer moves below the project, and a back-to-top button appears */}
+      <SiteFooter className="lg:hidden -mt-10" />
+      <BackToTop bg={theme.ink} ink={theme.bg} />
 
       {/* Right: the project's chapters */}
       {chapters.length > 0 && (

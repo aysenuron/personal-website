@@ -1,4 +1,4 @@
-import SiteColumn from "./components/site/SiteColumn";
+import SiteColumn, { SiteColumnEnd } from "./components/site/SiteColumn";
 import ProjectGrid from "./components/site/ProjectGrid";
 
 export default function Home() {
@@ -9,6 +9,7 @@ export default function Home() {
         <h1 className="sr-only">Projects</h1>
         <ProjectGrid />
       </main>
+      <SiteColumnEnd />
     </div>
   );
 }

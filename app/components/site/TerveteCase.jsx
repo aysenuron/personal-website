@@ -636,16 +636,16 @@ export default function TerveteCase() {
           </span>
           ?
         </p>
-        <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2 sm:gap-4 text-center text-body">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4 text-center text-small sm:text-body">
           <div className="flex flex-col items-center gap-2">
-            <Icon name="storytelling" className="h-[80px] sm:h-[100px]" />
+            <Icon name="storytelling" className="h-[60px] sm:h-[100px] max-w-full" />
             <span>Storytelling</span>
           </div>
           <span className="font-bold text-title" aria-hidden="true">
             +
           </span>
           <div className="flex flex-col items-center gap-2">
-            <Icon name="navigation" className="h-[80px] sm:h-[100px]" />
+            <Icon name="navigation" className="h-[60px] sm:h-[100px] max-w-full" />
             <span>Navigation</span>
           </div>
           <span
@@ -655,7 +655,7 @@ export default function TerveteCase() {
             →
           </span>
           <div className="flex flex-col items-center gap-2">
-            <Icon name="journey" className="h-[80px] sm:h-[100px]" />
+            <Icon name="journey" className="h-[60px] sm:h-[100px] max-w-full" />
             <span>One journey</span>
           </div>
         </div>

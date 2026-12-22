@@ -1,4 +1,4 @@
-import SiteColumn from "../components/site/SiteColumn";
+import SiteColumn, { SiteColumnEnd } from "../components/site/SiteColumn";
 
 export const metadata = {
   title: "Play – Ayşenur Onaran",
@@ -47,6 +47,7 @@ export default function Play() {
           ))}
         </div>
       </main>
+      <SiteColumnEnd />
     </div>
   );
 }
