@@ -8,7 +8,7 @@ import research from "@/app/projects_research";
 import master from "@/app/projects_master";
 import service from "@/app/projects_service";
 
-import { Signature } from "@/app/components/site/SiteColumn";
+import { Signature, SiteFooter } from "@/app/components/site/SiteColumn";
 import TerveteCase from "@/app/components/site/TerveteCase";
 import ProjectBody, { sectionsOf } from "@/app/components/site/ProjectBody";
 import ChapterNav from "@/app/components/site/ChapterNav";
@@ -96,15 +96,6 @@ export default async function ProjectPage({ params }) {
         <div className={block}>
           <Facts project={project} />
         </div>
-        {links.length > 0 && (
-          <div className={`flex flex-col gap-1 ${block}`}>
-            {links.map(([href, text]) => (
-              <a key={href} href={href} target="_blank" rel="noreferrer" className="self-start">
-                {text} ↗
-              </a>
-            ))}
-          </div>
-        )}
         <div className={`flex flex-col gap-1 ${block} border-b`}>
           <Link href="/" className="self-start">
             ← all projects
@@ -115,6 +106,7 @@ export default async function ProjectPage({ params }) {
             </Link>
           )}
         </div>
+        <SiteFooter />
       </CollapsibleAside>
 
       {/* Middle: the project itself. On large screens only this column scrolls. */}
@@ -138,7 +130,7 @@ export default async function ProjectPage({ params }) {
           )}
         </div>
         <div className="px-5 sm:px-8 xl:px-10 pt-10 pb-16 flex flex-col gap-24 xl:gap-[136px] text-body">
-          {isTervete ? <TerveteCase /> : <ProjectBody project={project} />}
+          {isTervete ? <TerveteCase /> : <ProjectBody project={project} links={links} />}
         </div>
       </main>
 

@@ -41,7 +41,8 @@ function Video({ src }) {
   return <video src={src} autoPlay muted loop playsInline className={media} />;
 }
 
-export default function ProjectBody({ project: p }) {
+// links: [href, label] pairs (the thesis, a live site, code), shown as buttons under the main picture.
+export default function ProjectBody({ project: p, links = [] }) {
   return (
     <>
       <section className="flex flex-col gap-8">
@@ -56,6 +57,21 @@ export default function ProjectBody({ project: p }) {
         ) : p.video ? (
           <Video src={p.video} />
         ) : null}
+        {links.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {links.map(([href, text]) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="no-underline border border-current px-3.5 py-2 text-small hover:bg-hl"
+              >
+                {text} ↗
+              </a>
+            ))}
+          </div>
+        )}
       </section>
 
       {p.longDescription && (

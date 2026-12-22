@@ -23,9 +23,10 @@ export default function About() {
       <SiteColumn active="About" />
       <main className="flex-1 min-w-0 flex flex-col gap-14">
         <h1 className="sr-only">About</h1>
-        {/* Two columns; the email sits above the photo so the photo and the text start on the same line. */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 items-start">
-          <p className="m-0 font-bold border-b border-dashed border-ink pb-3 md:col-start-1 md:row-start-1">
+        {/* Name and email run across the top; below, the photo and the text sit side by side and start on the same line. */}
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] gap-x-8 gap-y-4 items-start">
+          <p className="m-0 font-bold border-b border-dashed border-ink pb-3 md:col-span-2 md:row-start-1">
+            Ayşenur Onaran ·{" "}
             <a href="mailto:onaranays@gmail.com">
               onaranays@gmail.com
             </a>
@@ -35,7 +36,7 @@ export default function About() {
             alt="Ayşenur Onaran"
             className="w-full max-w-[420px] aspect-[3/4] object-cover border border-ink block md:col-start-1 md:row-start-2"
           />
-          <div className="min-w-0 flex flex-col gap-[18px] md:col-start-2 md:row-start-2">
+          <div className="min-w-0 max-w-[64ch] flex flex-col gap-[18px] md:col-start-2 md:row-start-2">
             <p className="m-0">Hej! I&apos;m Ayşenur, from Turkey, living in Kuldīga, Latvia.</p>
             <p className="m-0">
               I&apos;m a student in the Erasmus Mundus master&apos;s in Service Design Strategies and

@@ -31,6 +31,7 @@ const rows = [
     type: "Conference talk",
     ctx: "Baltic Sea Region Film History Conference, Vilnius",
     status: "Presented",
+    url: "https://menoavilys.org/en/conference/",
   },
   {
     key: "thesis",
@@ -50,6 +51,7 @@ const rows = [
     type: "Editorial and research support (informal)",
     ctx: "Routledge",
     status: "Published",
+    url: "https://www.routledge.com/Commoning-the-City-Empirical-Perspectives-on-Urban-Ecology-Economics-and-Ethics/Ozkan-BaykalBuyuksarac/p/book/9781032173245",
   },
 ];
 
@@ -61,7 +63,10 @@ function Row({ r }) {
     <>
       <span>{r.year}</span>
       <span className="flex flex-col gap-0.5 min-w-0">
-        <span className="font-mono font-bold">{r.title}</span>
+        <span className="font-mono font-bold">
+          {r.title}
+          {r.url && " ↗"}
+        </span>
         {r.line && <span className="text-muted">{r.line}</span>}
       </span>
       <span>{r.type}</span>
@@ -69,10 +74,18 @@ function Row({ r }) {
       <span>{r.status}</span>
     </>
   );
-  return r.href ? (
-    <Link href={r.href} className={cls}>
+  // Internal pages open in place; outside links (conference, publisher) open in a new tab.
+  if (r.href) {
+    return (
+      <Link href={r.href} className={cls}>
+        {cells}
+      </Link>
+    );
+  }
+  return r.url ? (
+    <a href={r.url} target="_blank" rel="noreferrer" className={cls}>
       {cells}
-    </Link>
+    </a>
   ) : (
     <div className={cls}>{cells}</div>
   );

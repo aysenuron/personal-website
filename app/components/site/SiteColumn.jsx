@@ -20,6 +20,18 @@ export function Signature() {
   );
 }
 
+// Footer line under the left column: full name and the privacy policy.
+export function SiteFooter() {
+  return (
+    <p className="m-0 pt-4 text-small text-muted">
+      © {new Date().getFullYear()} Ayşenur Onaran ·{" "}
+      <a href="/privacy_policy.pdf" target="_blank" rel="noreferrer">
+        Privacy policy
+      </a>
+    </p>
+  );
+}
+
 // The left column on the home, archive, about, research and toys pages.
 // One text size throughout (14px); dashed lines with equal space above and below.
 export default function SiteColumn({ active }) {
@@ -69,6 +81,8 @@ export default function SiteColumn({ active }) {
       <div className={`${block} border-b`}>
         <ClockWeather />
       </div>
+
+      <SiteFooter />
     </aside>
   );
 }
