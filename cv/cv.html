@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ayşenur Onaran – CV</title>
+<!--
+  Source for public/aysenurOnaran-CV.pdf.
+  Edit the text below, then make the PDF one of two ways:
+    - npm run cv  (uses your Chrome in headless mode; writes public/aysenurOnaran-CV.pdf)
+    - or open this file in Chrome > Print > Save as PDF, margins "Default",
+      "Background graphics" on, "Headers and footers" off.
+  Fonts come from node_modules, so run `npm install` first.
+  The layout uses two column widths, set in :root below (--label, --date).
+-->
+<link rel="stylesheet" href="../node_modules/@fontsource/inter-tight/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/courier-prime/400.css">
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 16mm 18mm 16mm;
+    @top-left {
+      content: "Ayşenur Onaran";
+      font-family: "Courier Prime", monospace;
+      font-size: 8pt;
+      color: #111;
+      vertical-align: bottom;
+      padding-bottom: 4mm;
+    }
+    @top-right {
+      content: counter(page) "/" counter(pages);
+      font-family: "Courier Prime", monospace;
+      font-size: 8pt;
+      color: #111;
+      vertical-align: bottom;
+      padding-bottom: 4mm;
+    }
+  }
+  @page :first {
+    @top-left { content: none; }
+  }
+
+  /* Type scale: 30pt name, 12pt section titles (Inter Tight), 8.5pt text (Courier Prime),
+     8pt running header. Nothing else. */
+  :root {
+    --label: 30mm;  /* section label column */
+    --date: 27mm;   /* date column */
+    --gap: 5mm;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Courier Prime", ui-monospace, monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: #111;
+  }
+  /* On screen, show it as A4 sheets of paper. */
+  @media screen {
+    body { background: #ddd; padding: 10mm 0; }
+    main { width: 210mm; margin: 0 auto; background: #fff; padding: 20mm 16mm 18mm; }
+  }
+
+  h1, h2, .role, b {
+    font-family: "Inter Tight", Helvetica, sans-serif;
+    font-weight: 600;
+  }
+  h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 6mm; letter-spacing: -0.01em; }
+  a { color: inherit; text-decoration: none; }
+
+  .contact {
+    display: flex; flex-wrap: wrap; gap: 3mm 8mm;
+        padding-bottom: 6mm;
+  }
+
+  section {
+    display: grid;
+    grid-template-columns: var(--label) 1fr;
+    column-gap: var(--gap);
+    border-top: 0.75pt dashed #111;
+    padding-top: 5mm;
+    margin-bottom: 4mm;
+  }
+  h2 { font-size: 12pt; line-height: 1.2; margin: 0; letter-spacing: -0.005em; }
+
+  .entry {
+    display: grid;
+    grid-template-columns: var(--date) 1fr;
+    column-gap: var(--gap);
+    break-inside: avoid;
+    margin-bottom: 6mm;
+  }
+  .entry:last-child { margin-bottom: 2mm; }
+  .entry p { margin: 0; }
+  .entry .meta { color: #111; }
+  .role { margin-top: 0.5mm !important; }
+  .desc { margin-top: 2.5mm !important; }
+  .points p { margin: 0 0 1.6mm; }
+  .points p:last-child { margin-bottom: 0; }
+
+  .skills .entry { margin-bottom: 3.5mm; }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Ayşenur Onaran</h1>
+  <div class="contact">
+    <a href="mailto:onaranays@gmail.com">onaranays@gmail.com</a>
+    <span>+90 542 588 89 82</span>
+    <a href="https://aysenuronaran.com">aysenuronaran.com</a>
+    <span>Kuldīga, Latvia</span>
+  </div>
+
+  <section>
+    <h2>Education</h2>
+    <div>
+      <div class="entry">
+        <span>2026 – 2028</span>
+        <div>
+          <p>Art Academy of Latvia · Estonian Academy of Arts · University of Lapland</p>
+          <p class="role">MA Service Design Strategies and Innovations (Erasmus Mundus)</p>
+          <p class="desc">Full Erasmus Mundus scholarship (tuition and stipend).</p>
+        </div>
+      </div>
+      <div class="entry">
+        <span>2019 – 2022</span>
+        <div>
+          <p>Middle East Technical University</p>
+          <p class="role">Master of Architecture</p>
+          <p class="desc">Thesis: <b>State-Led Rural Transformation: The Case of Yukarıköy</b></p>
+          <p><a href="https://hdl.handle.net/11511/98150">https://hdl.handle.net/11511/98150</a></p>
+        </div>
+      </div>
+      <div class="entry">
+        <span>2014 – 2019</span>
+        <div>
+          <p>İzmir University of Economics</p>
+          <p class="role">Bachelor of Architecture</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div>
+      <div class="entry">
+        <span>2022 – Present</span>
+        <div>
+          <p>Elevate Health Technologies</p>
+          <p>Houston, TX, USA</p>
+          <p class="role">Digital Designer / Web Developer (Remote)</p>
+          <div class="desc points">
+            <p><b>Website Design &amp; Development:</b> Designed and built the company website in Webflow with custom JavaScript for interactive features, and GSAP for micro-animations.</p>
+            <p><b>CMS &amp; Content Structure:</b> Built the content architecture in Webflow CMS so the site can be updated and automated easily.</p>
+            <p><b>Integration &amp; Analytics:</b> Integrated HubSpot for lead management, with custom forms embedded in Webflow. Set up Google Analytics 4 and Google Tag Manager to track behaviour and inform design decisions.</p>
+            <p><b>Marketing Dashboard:</b> Built a dashboard bringing together GA4, Google Ads and HubSpot data, and found and fixed gaps in lead attribution.</p>
+            <p><b>A/B Testing &amp; Optimization:</b> Ran A/B tests on landing pages to compare design and content approaches.</p>
+            <p><b>Marketing Design:</b> Created landing pages, brochures, email campaigns and presentation decks, turning complex healthcare technology into clear visual stories.</p>
+            <p><b>Video Production:</b> Produced product demos, workflow tutorials and marketing videos with Premiere Pro and Synthesia.</p>
+            <p><b>Brand Identity:</b> Contributed to the brand identity: logo, colour system, typography and visual guidelines.</p>
+            <p><b>Medical Documentation &amp; Production:</b> Produced co-branded infusion protocols and medication guides for healthcare clients in InDesign, working with clinical staff to keep patient-facing material accurate.</p>
+          </div>
+        </div>
+      </div>
+      <div class="entry">
+        <span>2025 – Present</span>
+        <div>
+          <p>Cubtale Inc.</p>
+          <p>Los Angeles, CA, USA</p>
+          <p class="role">Designer / Web Developer (Remote, part-time)</p>
+          <p class="desc">Packaging, web and marketing design and development across digital and physical products.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <span>2023 – Present</span>
+        <div>
+          <p>Freelance Design Work</p>
+          <p class="role">Designer / Web Developer</p>
+          <p class="desc">Websites and landing pages for international clients including Blinking News, Pharmaceutical Business Review International and Employment Leaders. Built ResumeVault, a private resume database web app for Employment Leaders, from a discovery call through to launch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Research &amp; Projects</h2>
+    <div>
+      <div class="entry">
+        <span>Oct – Dec 2026</span>
+        <div>
+          <p><b>Odiseja</b> | Service design project for LVM Nature Park Tērvete | SDSI group project | Tērvete, Latvia</p>
+          <p class="role">Service Designer (team of five)</p>
+          <p class="desc">Field research, a co-creation workshop with locals and a prototype test led to a story trail for first-time international visitors: an app, a sticker book, a two-sided map and a sticker post at every stop.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <span>December 2023</span>
+        <div>
+          <p><b>Kulturpark</b> | Public Installation | Good Design Biennial | İzmir, Turkey | funded by İzmir Metropolitan Municipality</p>
+          <p class="role">Researcher / Designer</p>
+          <p class="desc">Researched the Aya Katerina Church, İzmir's largest church before the 1922 fire. Co-designed a low-tech AR experience revealing the church's footprint.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <span>October 2023</span>
+        <div>
+          <p><b>The Baltic Sea Region Film History Conference</b> | City, Cinema, and Media | Vilnius, Lithuania | with Derya Özkan</p>
+          <p class="role">Presenter</p>
+          <p class="desc">Presented the “There Used to Be a Movie Theater Here” research (see below).</p>
+        </div>
+      </div>
+      <div class="entry">
+        <span>August 2021</span>
+        <div>
+          <p><b>There Used to Be a Movie Theater Here</b> | Exhibition &amp; Mapping Project | with Derya Özkan | part of the tasarım ile / with design public art project | İzmir, Turkey | funded by the Goethe-Institut</p>
+          <p class="role">Researcher / Designer</p>
+          <p class="desc">A sticker intervention marking lost cinema locations in Buca's historic district, with QR codes linking to an interactive map of historical photos and stories.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <span>2020</span>
+        <div>
+          <p><b>Commoning the City: Empirical Perspectives on Urban Ecology, Economics and Ethics</b> | edited by Derya Özkan and Güldem Baykal Büyüksaraç | Routledge</p>
+          <p class="role">Editorial and research support (informal)</p>
+          <p class="desc">Helped with manuscript preparation, editing and the book's index.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills">
+    <h2>Methods</h2>
+    <div>
+      <div class="entry"><span>Service Design:</span><p>Field research, interviews, co-creation workshops, personas, journey mapping, service blueprints, prototyping and usability testing</p></div>
+      <div class="entry"><span>Research:</span><p>Ethnographic fieldwork, archival research, spatial analysis</p></div>
+    </div>
+  </section>
+
+  <section class="skills">
+    <h2>Tools</h2>
+    <div>
+      <div class="entry"><span>Frontend Development:</span><p>HTML, CSS, JavaScript, TypeScript, React, Next.js, Webflow, Tailwind CSS, GSAP, Framer Motion</p></div>
+      <div class="entry"><span>Design &amp; Research:</span><p>Figma, Adobe Creative Cloud, Smaply, Maze</p></div>
+      <div class="entry"><span>AR:</span><p>ZapWorks</p></div>
+      <div class="entry"><span>Development Tools:</span><p>Git, GitHub, Netlify, Vercel, Supabase</p></div>
+      <div class="entry"><span>Marketing &amp; Analytics:</span><p>HubSpot, Google Analytics 4, Google Tag Manager, Google Ads, Hotjar</p></div>
+      <div class="entry"><span>Creative Coding:</span><p>p5.js, Processing</p></div>
+      <div class="entry"><span>Other Platforms:</span><p>Jira, Microsoft SharePoint</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Languages</h2>
+    <div>
+      <div class="entry"><span>Turkish</span><p>Native</p></div>
+      <div class="entry"><span>English</span><p>Fluent (IELTS 7.5)</p></div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

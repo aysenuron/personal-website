@@ -1,0 +1,74 @@
+import Link from "next/link";
+import ClockWeather from "./ClockWeather";
+
+const NAV = [
+  ["Projects", "/"],
+  ["Research", "/research"],
+  ["Play", "/play"],
+  ["About", "/about"],
+];
+
+// The handwritten signature, shared by every page so it always sits on one line.
+export function Signature() {
+  return (
+    <Link
+      href="/"
+      className="sig no-hl font-hand font-semibold text-[22px] leading-[1.1] no-underline self-start whitespace-nowrap mb-6"
+    >
+      Hello, this is ayşenur
+    </Link>
+  );
+}
+
+// The left column on the home, archive, about, research and toys pages.
+// One text size throughout (14px); dashed lines with equal space above and below.
+export default function SiteColumn({ active }) {
+  const block = "border-t border-dashed border-ink py-4";
+  return (
+    <aside className="flex flex-col w-full lg:w-[300px] lg:shrink-0 text-body">
+      <Signature />
+
+      <p className="m-0 pb-4">
+        I&apos;m a designer and researcher, currently thinking a lot about care, and how to
+        design it into everyday tools.
+      </p>
+
+      <nav aria-label="Main" className={`flex flex-col gap-0.5 ${block}`}>
+        {NAV.map(([label, href]) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active === label ? "page" : undefined}
+            className={`no-underline self-start px-0.5 -mx-0.5 ${active === label ? "bg-hl" : ""}`}
+          >
+            → {label}
+          </Link>
+        ))}
+      </nav>
+
+      <div className={`flex flex-col gap-0.5 ${block}`}>
+        <span>I am active on:</span>
+        <a
+          href="https://www.linkedin.com/in/onaranaysenur/"
+          target="_blank"
+          rel="noreferrer"
+          className="self-start"
+        >
+          ↗ LinkedIn
+        </a>
+        <a
+          href="https://github.com/aysenuron"
+          target="_blank"
+          rel="noreferrer"
+          className="self-start"
+        >
+          ↗ GitHub
+        </a>
+      </div>
+
+      <div className={`${block} border-b`}>
+        <ClockWeather />
+      </div>
+    </aside>
+  );
+}

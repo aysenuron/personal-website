@@ -6,9 +6,18 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "cv": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=\"$PWD/public/aysenurOnaran-CV.pdf\" \"file://$PWD/cv/cv.html\""
   },
   "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/inconsolata": "^5.3.1",
+    "@fontsource/inter-tight": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/karla": "^5.3.1",
+    "@fontsource/londrina-solid": "^5.3.1",
+    "@fontsource/work-sans": "^5.3.1",
     "@fortawesome/fontawesome-free": "^7.0.1",
     "@next/font": "^14.2.15",
     "@vercel/analytics": "^1.5.0",

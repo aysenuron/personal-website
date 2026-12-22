@@ -53,15 +53,15 @@ export default function CookieBanner({ forceShow = false }) {
   if (!visible) return null;
 
   return (
-    <div className="container fixed bottom-2 lg:bottom-4 left-1/2 -translate-x-1/2 rounded-2xl lg:rounded-full bg-neutral-200 text-black text-center lg:text-left px-2 lg:px-4 py-2 flex flex-col md:flex-row items-center justify-between text-xs z-50">
+    <div className="fixed bottom-3 left-3 right-3 lg:left-auto lg:right-4 lg:bottom-4 lg:max-w-[560px] bg-white text-[#111] border border-dashed border-[#111] px-4 py-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-small font-mono z-50">
       {" "}
-      <p className="mb-2 md:mb-0">
+      <p className="m-0">
         This site uses Google Analytics 4 for statistics. You can accept or
         reject cookies.{" "}
         <a
           href="/privacy_policy.pdf"
           target="_blank"
-          className="underline hover:text-red-600"
+          className="underline hover:bg-[#ffe500]"
         >
           Learn more
         </a>
@@ -69,13 +69,13 @@ export default function CookieBanner({ forceShow = false }) {
       <div className="flex gap-2">
         <button
           onClick={acceptCookies}
-          className="bg-[#192de4] hover:bg-[#1920e4] px-3 py-0.5 rounded-full text-white cursor-pointer"
+          className="bg-[#111] text-white border border-[#111] px-3 py-1.5 rounded-none cursor-pointer hover:bg-[#ffe500] hover:text-[#111]"
         >
           Accept
         </button>
         <button
           onClick={rejectCookies}
-          className="bg-red-600 hover:bg-red-700 px-3 py-0.5 rounded-full cursor-pointer text-white"
+          className="bg-white text-[#111] border border-[#111] px-3 py-1.5 rounded-none cursor-pointer hover:bg-[#ffe500]"
         >
           Reject
         </button>
